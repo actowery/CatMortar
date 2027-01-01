@@ -33,7 +33,7 @@ jobs:
       - run: dotnet build Source/CatMortar/CatMortar.csproj -c Release --no-restore
       - run: dotnet test Tests/CatMortar.Tests/CatMortar.Tests.csproj -c Release --no-restore /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura /p:CoverletOutput=../../TestResults/${{ matrix.rimworld }}/coverage
       - run: pwsh ./scripts/validate-package.ps1 -RequireBinaries
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           files: TestResults/${{ matrix.rimworld }}/coverage.cobertura.xml
           flags: ${{ matrix.flag }}
